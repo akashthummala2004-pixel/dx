@@ -1,26 +1,47 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-brand-50: #eef4ff;
+  --color-brand-100: #dbe6fe;
+  --color-brand-500: #3b6cf6;
+  --color-brand-600: #2952e3;
+  --color-brand-700: #1f3fb8;
+  --color-brand-900: #172a6b;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+html { color-scheme: light; }
+body { @apply bg-slate-50 text-slate-900 antialiased; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition disabled:opacity-50 disabled:cursor-not-allowed; }
+.btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-700 shadow-sm; }
+.btn-secondary { @apply btn bg-white text-slate-800 ring-1 ring-slate-300 hover:bg-slate-50; }
+.btn-ghost { @apply btn text-slate-700 hover:bg-slate-100; }
+.btn-danger { @apply btn bg-white text-red-700 ring-1 ring-red-200 hover:bg-red-50; }
+.input { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100; }
+.label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500; }
+.card { @apply rounded-xl border border-slate-200 bg-white shadow-sm; }
+.th { @apply px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500; }
+.td { @apply px-3 py-2 text-sm; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* rendered markdown from the AI co-pilot */
+.prose-mm { @apply text-[15px] leading-relaxed text-slate-800; }
+.prose-mm h1 { @apply mb-3 mt-2 text-2xl font-bold text-slate-900; }
+.prose-mm h2 { @apply mb-2 mt-6 text-lg font-semibold text-slate-900; }
+.prose-mm h3 { @apply mb-1 mt-4 font-semibold text-slate-900; }
+.prose-mm p { @apply my-2; }
+.prose-mm ul { @apply my-2 list-disc pl-6; }
+.prose-mm ol { @apply my-2 list-decimal pl-6; }
+.prose-mm li { @apply my-0.5; }
+.prose-mm table { @apply my-3 w-full border-collapse text-sm; }
+.prose-mm th { @apply border border-slate-300 bg-slate-100 px-2 py-1 text-left; }
+.prose-mm td { @apply border border-slate-300 px-2 py-1 align-top; }
+.prose-mm blockquote { @apply my-3 border-l-4 border-amber-300 bg-amber-50 px-3 py-1 text-amber-900; }
+.prose-mm code { @apply rounded bg-slate-100 px-1 text-[13px]; }
+.prose-mm hr { @apply my-4 border-slate-200; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  .card { box-shadow: none; border: none; }
 }
