@@ -16,7 +16,7 @@ export function PageHeader({ title, subtitle, actions }: { title: string; subtit
 
 export function Card({ title, actions, children, className = "" }: { title?: React.ReactNode; actions?: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
-    <section className={`card ${className}`}>
+    <section className={`card min-w-0 ${className}`}>
       {(title || actions) && (
         <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-4 py-3">
           <h2 className="font-semibold text-slate-900">{title}</h2>
@@ -74,10 +74,10 @@ export function Notice({ children, tone = "blue" }: { children: React.ReactNode;
   return <div className={`rounded-lg border px-3 py-2 text-sm ${c}`}>{children}</div>;
 }
 
-export function MasteryCell({ value, title }: { value: number | null; title?: string }) {
+export function MasteryCell({ value, title, label }: { value: number | null; title?: string; label?: string }) {
   return (
     <div title={title} className={`flex h-9 min-w-11 items-center justify-center rounded-md text-xs font-semibold tabular-nums ${masteryColor(value)}`}>
-      {value == null ? "–" : `${value}`}
+      {value == null ? "–" : (label ?? `${value}`)}
     </div>
   );
 }

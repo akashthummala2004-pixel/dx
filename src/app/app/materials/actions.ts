@@ -23,7 +23,7 @@ export async function uploadMaterial(_: unknown, form: FormData) {
       text = new TextDecoder().decode(buf);
     } else if (/\.(jpe?g|png|webp)$/.test(lower)) {
       // photo of a worksheet / textbook page
-      if (!visionProvider()) return { error: "Reading photos needs an AI provider with vision (set GROQ_API_KEY)." };
+      if (!visionProvider()) return { error: "Reading photos needs an AI provider with vision (set GEMINI_API_KEY)." };
       const mime = lower.endsWith(".png") ? "image/png" : lower.endsWith(".webp") ? "image/webp" : "image/jpeg";
       try {
         text = (await describeImage("Transcribe all text on this textbook/worksheet page exactly (keep numbering, equations as plain text, tables as markdown). For each diagram add a line \"[Figure: …]\" describing it and its labels. Output only the transcription.", `data:${mime};base64,${Buffer.from(buf).toString("base64")}`)) ?? "";

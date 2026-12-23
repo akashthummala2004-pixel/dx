@@ -77,8 +77,8 @@ export default async function Overview({ searchParams }: { searchParams: Promise
         <Stat label="Fee overdue" value={inr(t.fee)} hint={`${t.feeN} students at risk`} tone={t.fee > 0 ? "bad" : "good"} />
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-3">
-        <Card title={`By ${head.toLowerCase()}`} className="xl:col-span-2">
+      <div className="grid gap-4 2xl:grid-cols-3">
+        <Card title={`By ${head.toLowerCase()}`} className="2xl:col-span-2">
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
@@ -91,7 +91,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
           </div>
           <p className="mt-3 text-xs text-slate-500">Click a row to drill down: {data.unit} → Section → Student. Rows highlighted amber need attention (mastery &lt; 60%, attendance &lt; 90% or syllabus behind). Engagement follows the LearnPlatform method: learning events (answers and tutor messages) per 1,000 students per school day.</p>
         </Card>
-        <div className="grid content-start gap-4">
+        <div className="grid content-start gap-4 lg:grid-cols-2 2xl:grid-cols-1">
         <RiskCard rows={data.risk} limit={10} />
         <Card title="Weakest sub-topics in scope">
           <ul className="grid gap-2">

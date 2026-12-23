@@ -37,7 +37,7 @@ export default async function Assessments() {
       <PageHeader title={staff ? "Assessments" : "My tests"} actions={staff && u.role !== "management" ? <Link href="/app/assessments/new" className="btn-primary">New assessment</Link> : undefined} />
       <Card>
         {rows.length === 0 ? <Empty title="No assessments yet" /> : (
-          <table className="w-full">
+          <div className="overflow-x-auto"><table className="w-full">
             <thead><tr><th className="th">Title</th><th className="th">Subject</th>{staff && <th className="th">Section</th>}<th className="th">Status</th><th className="th">Questions</th><th className="th">{staff ? "Submitted" : "Done"}</th><th className="th">{staff ? "Avg score" : "My score"}</th><th className="th">Due</th></tr></thead>
             <tbody className="divide-y divide-slate-100">
               {rows.map((a) => (
@@ -53,7 +53,7 @@ export default async function Assessments() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </Card>
     </>

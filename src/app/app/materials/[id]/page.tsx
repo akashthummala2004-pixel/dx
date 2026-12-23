@@ -28,7 +28,7 @@ export default async function MaterialPage({ params }: { params: Promise<{ id: s
         actions={qn > 0 ? <Link href={`/app/questions?material=${m.id}`} className="btn-secondary">View {qn} generated questions</Link> : undefined} />
       <div className="grid gap-4 lg:grid-cols-5">
         <Card title="2 · Generate questions" className="lg:col-span-2">
-          {ai.name === "offline" && <div className="mb-3"><Notice tone="amber">Offline mode: a simple fill-in-the-blank generator runs. Set <code>GROQ_API_KEY</code> for exam-quality, Bloom-tagged questions.</Notice></div>}
+          {ai.name === "offline" && <div className="mb-3"><Notice tone="amber">Offline mode: a simple fill-in-the-blank generator runs. Set <code>GEMINI_API_KEY</code> for exam-quality, Bloom-tagged questions.</Notice></div>}
           <ActionForm action={generateFromMaterial.bind(null, m.id)} className="grid gap-3">
             <div className="grid grid-cols-2 gap-3">
               <div>

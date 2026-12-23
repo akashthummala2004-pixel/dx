@@ -45,6 +45,10 @@ async function createDriver(): Promise<Driver> {
         sql.begin(async (tx) => fn((text, params) => tx.unsafe(text, (params ?? []) as never[]) as unknown as Promise<Row[]>)) as unknown as Promise<never>,
     };
   }
+  // On a real server a local database file can vanish on redeploy or restart, taking school data with it.
+  // Refuse to start in production without DATABASE_URL unless someone explicitly opts in (e.g. a single-box trial).
+  if (process.env.NODE_ENV === "production" && process.env.NEXT_PHASE !== "phase-production-build" && process.env.ALLOW_EMBEDDED_DB !== "true")
+    throw new Error("DATABASE_URL is not set. In production Mind Masters needs a real PostgreSQL database (e.g. Supabase, Mumbai region). Set DATABASE_URL, or ALLOW_EMBEDDED_DB=true for a throwaway trial only.");
   const { PGlite } = await import("@electric-sql/pglite");
   const dir = path.join(process.cwd(), ".data", "pglite");
   fs.mkdirSync(dir, { recursive: true });

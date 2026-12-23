@@ -32,7 +32,7 @@ export function PayButton({ invoiceId, label }: { invoiceId: string; label: stri
           const Razorpay = await loadCheckout();
           const rz = new Razorpay({
             key: o.keyId, order_id: o.orderId, amount: o.amount, currency: "INR", name: o.name, description: o.description, prefill: o.prefill,
-            theme: { color: "#2952e3" },
+            theme: { color: "#0e4f4a" },
             handler: async (r: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => {
               const v = await confirmPayment(r.razorpay_order_id, r.razorpay_payment_id, r.razorpay_signature);
               setMsg("error" in v ? { t: v.error!, err: true } : { t: v.message! });

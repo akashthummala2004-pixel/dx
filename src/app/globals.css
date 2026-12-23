@@ -1,26 +1,56 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --color-brand-50: #eef4ff;
-  --color-brand-100: #dbe6fe;
-  --color-brand-500: #3b6cf6;
-  --color-brand-600: #2952e3;
-  --color-brand-700: #1f3fb8;
-  --color-brand-900: #172a6b;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  /* ink-teal brand */
+  --color-brand-50: #eef6f4;
+  --color-brand-100: #d4e9e4;
+  --color-brand-200: #a9d3ca;
+  --color-brand-500: #1f8075;
+  --color-brand-600: #136a61;
+  --color-brand-700: #0e4f4a;
+  --color-brand-800: #0b3f3b;
+  --color-brand-900: #082f2c;
+
+  /* marigold accent */
+  --color-accent-100: #fdf0d6;
+  --color-accent-300: #f8c871;
+  --color-accent-400: #f6b94f;
+  --color-accent-500: #f4a62a;
+  --color-accent-600: #d6861a;
+
+  /* warm, paper-like neutrals (replaces Tailwind's cool slate everywhere) */
+  --color-slate-50: #faf7f1;
+  --color-slate-100: #f3eee4;
+  --color-slate-200: #e6dfd1;
+  --color-slate-300: #d4cbb9;
+  --color-slate-400: #a99f8c;
+  --color-slate-500: #7b7262;
+  --color-slate-600: #5c5446;
+  --color-slate-700: #463f34;
+  --color-slate-800: #2e2922;
+  --color-slate-900: #1f1b16;
 }
 
 html { color-scheme: light; }
 body { @apply bg-slate-50 text-slate-900 antialiased; }
+h1, h2, .font-display { font-family: var(--font-fraunces), ui-serif, Georgia, serif; }
+h1 { letter-spacing: -0.015em; }
+::selection { background: var(--color-accent-300); color: var(--color-slate-900); }
 
 @utility btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition disabled:opacity-50 disabled:cursor-not-allowed; }
-.btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-700 shadow-sm; }
+.btn-primary { @apply btn bg-brand-700 text-white hover:bg-brand-800 shadow-sm; }
+.btn-accent { @apply btn bg-accent-500 text-slate-900 hover:bg-accent-400 shadow-sm font-semibold; }
 .btn-secondary { @apply btn bg-white text-slate-800 ring-1 ring-slate-300 hover:bg-slate-50; }
 .btn-ghost { @apply btn text-slate-700 hover:bg-slate-100; }
 .btn-danger { @apply btn bg-white text-red-700 ring-1 ring-red-200 hover:bg-red-50; }
 .input { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100; }
 .label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500; }
-.card { @apply rounded-xl border border-slate-200 bg-white shadow-sm; }
+.card { @apply rounded-xl border border-slate-200 bg-white shadow-[0_1px_0_rgba(31,27,22,0.04)]; }
+/* Phones: a wide table scrolls inside its card instead of widening the whole page. */
+@media (max-width: 767px) { .card { overflow-x: auto; } }
 .th { @apply px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500; }
 .td { @apply px-3 py-2 text-sm; }
 

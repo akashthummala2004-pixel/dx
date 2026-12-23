@@ -70,7 +70,7 @@ export async function translateQuestion(id: string, lang: string) {
     { role: "system", content: `Translate this exam question into ${LANGUAGES[lang]} for Indian students. Keep numbers, symbols and formulae unchanged; add the English term in brackets for technical words. The translated "answer" must be exactly one of the translated "options" (same position). Return JSON {"stem","options","answer","explanation"}.` },
     { role: "user", content: JSON.stringify(q) },
   ]);
-  if (!out) return { error: "Translation needs an AI provider (set GROQ_API_KEY)." };
+  if (!out) return { error: "Translation needs an AI provider (set GEMINI_API_KEY)." };
   const idx = q.options?.indexOf(q.answer) ?? -1;
   const answer = out.options && idx >= 0 ? out.options[idx] ?? out.answer : out.answer;
   await db(u, (tx) =>

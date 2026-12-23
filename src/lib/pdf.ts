@@ -13,7 +13,8 @@ export interface PdfResult { text: string; pages: number; visionPages: number; n
  * Extracts text from a PDF. Pages with little or no selectable text (scans, photos of
  * worksheets) and, when `diagrams` is set, every page, are read by the vision model.
  */
-export async function extractPdf(buf: Uint8Array, opts: { diagrams?: boolean } = {}): Promise<PdfResult> {
+export async function extractPdf(buf: Uint8Array, opts: { diagrams?: boolean; prompt?: string } = {}): Promise<PdfResult> {
+  const prompt = opts.prompt ?? PROMPT;
   const { extractText, getDocumentProxy, renderPageAsImage } = await import("unpdf");
   const pdf = await getDocumentProxy(buf.slice());
   const { totalPages, text } = await extractText(pdf, { mergePages: false });
@@ -26,7 +27,7 @@ export async function extractPdf(buf: Uint8Array, opts: { diagrams?: boolean } =
     const joined = pages.join("\n\n");
     return {
       text: joined, pages: totalPages, visionPages: 0,
-      note: joined.length < 200 ? "This looks like a scanned PDF. Connect an AI provider (GROQ_API_KEY) to read scanned pages automatically." : undefined,
+      note: joined.length < 200 ? "This looks like a scanned PDF. Connect an AI provider (GEMINI_API_KEY) to read scanned pages automatically." : undefined,
     };
   }
   const out = [...pages];
@@ -36,7 +37,7 @@ export async function extractPdf(buf: Uint8Array, opts: { diagrams?: boolean } =
   for (let k = 0; k < idx.length; k += 3) {
     await Promise.all(idx.slice(k, k + 3).map(async (i) => {
       const img = await renderPageAsImage(pdf, i + 1, { canvasImport: () => import("@napi-rs/canvas"), scale: 1.6, format: "jpeg", quality: 0.85, toDataURL: true });
-      const read = await describeImage(PROMPT, img).catch(() => null);
+      const read = await describeImage(prompt, img).catch(() => null);
       if (read?.trim()) { out[i] = read.trim(); done++; }
     }));
   }

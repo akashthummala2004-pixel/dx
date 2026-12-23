@@ -43,5 +43,6 @@ export async function confirmPayment(orderId: string, paymentId: string, signatu
   if (!gw || !validCheckoutSignature(orderId, paymentId, signature, gw.secret)) return { error: "Payment could not be verified. If money was debited it will be confirmed automatically within a few minutes." };
   await settle(orderId, paymentId, u.institutionId);
   revalidatePath("/app");
+  revalidatePath("/app/my-fees");
   return { message: "Payment received. Thank you!" };
 }

@@ -39,7 +39,10 @@ export default async function Fees({ searchParams }: { searchParams: Promise<{ b
   return (
     <>
       <PageHeader title="Fees" subtitle="Invoices due up to 60 days ahead. Reminders go to parents on WhatsApp in their own language."
-        actions={view === "overdue" && data.invoices.length > 0 ? <ActionButton action={sendFeeReminders.bind(null, data.invoices.map((o) => o.id))} className="btn-primary" pending="Translating & sending…" confirm={`Send WhatsApp reminders for ${data.invoices.length} overdue invoices?`}>Remind {data.invoices.length} overdue</ActionButton> : undefined} />
+        actions={<>
+          <Link href="/app/fee-structures" className="btn-secondary">Fee structures</Link>
+          {view === "overdue" && data.invoices.length > 0 && <ActionButton action={sendFeeReminders.bind(null, data.invoices.map((o) => o.id))} className="btn-primary" pending="Translating & sending…" confirm={`Send WhatsApp reminders for ${data.invoices.length} overdue invoices?`}>Remind {data.invoices.length} overdue</ActionButton>}
+        </>} />
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="Billed" value={inr(t.billed)} />
         <Stat label="Collected" value={inr(t.collected)} hint={t.billed ? `${Math.round((100 * t.collected) / t.billed)}% recovery` : undefined} tone="good" />
@@ -61,7 +64,7 @@ export default async function Fees({ searchParams }: { searchParams: Promise<{ b
             </table>
             {sp.branch && <Link href={`/app/fees?view=${view}`} className="mt-2 inline-block text-sm text-brand-700">Show all branches</Link>}
           </Card>
-          <Card title="Raise invoices">
+          <Card title="Raise a one-off invoice">
             <ActionForm action={raiseInvoices} className="grid gap-2">
               <input name="title" className="input" placeholder="e.g. Term 3 tuition" required />
               <div className="grid grid-cols-2 gap-2">
@@ -89,7 +92,7 @@ export default async function Fees({ searchParams }: { searchParams: Promise<{ b
                       <span className="tabular-nums font-semibold">{inr(Number(o.amount) - Number(o.discount))}</span>
                       {Number(o.discount) > 0 && <Badge tone="green">−{inr(Number(o.discount))}</Badge>}
                       {o.status === "paid"
-                        ? <span className="text-xs text-slate-500">paid {fmtDate(o.paid_at)} · {o.payment_method ?? "–"} {o.payment_ref}</span>
+                        ? <span className="text-xs text-slate-500">paid {fmtDate(o.paid_at)} · {o.payment_method ?? "–"} {o.payment_ref} · <Link href={`/app/fees/receipt/${o.id}`} className="text-brand-700 hover:underline">receipt</Link></span>
                         : <span className={`text-xs ${o.days > 30 ? "font-semibold text-red-700" : "text-slate-500"}`}>{o.days > 0 ? `${o.days} days overdue` : `due ${fmtDate(o.due_date)}`}</span>}
                     </summary>
                     {o.status === "due" && (

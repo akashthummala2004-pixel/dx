@@ -14,6 +14,8 @@ export interface User {
   institutionId: string;
   institutionName: string;
   institutionKind: "school" | "college";
+  /** Students check in to classes themselves (selfie + location + projector QR). On for colleges by default. */
+  selfCheckin: boolean;
   branchId: string | null;
   role: Role;
   name: string;
@@ -91,11 +93,11 @@ export async function logout() {
 async function loadUser(id: string, pv?: unknown): Promise<User | null> {
   const r = await system((tx) =>
     tx.one<{
-      id: string; institution_id: string; institution_name: string; kind: "school" | "college";
+      id: string; institution_id: string; institution_name: string; kind: "school" | "college"; self_checkin: boolean;
       branch_id: string | null; role: Role; name: string; email: string | null; username: string | null; phone: string | null;
       preferred_language: string; must_change_password: boolean; active: boolean; password_hash: string;
     }>(
-      `select u.id, u.institution_id, i.name as institution_name, i.kind, u.branch_id, u.role, u.name, u.email, u.username, u.phone,
+      `select u.id, u.institution_id, i.name as institution_name, i.kind, i.self_checkin, u.branch_id, u.role, u.name, u.email, u.username, u.phone,
               u.preferred_language, u.must_change_password, u.active, u.password_hash
        from users u join institutions i on i.id = u.institution_id where u.id = $1`,
       [id],
@@ -105,7 +107,7 @@ async function loadUser(id: string, pv?: unknown): Promise<User | null> {
   if (pv !== undefined && pv !== pwv(r.password_hash)) return null; // password changed since login
   return {
     id: r.id, institutionId: r.institution_id, institutionName: r.institution_name,
-    institutionKind: r.kind, branchId: r.branch_id, role: r.role, name: r.name,
+    institutionKind: r.kind, selfCheckin: !!r.self_checkin, branchId: r.branch_id, role: r.role, name: r.name,
     email: r.email ?? r.username ?? r.phone ?? "", lang: r.preferred_language, mustChangePassword: r.must_change_password,
   };
 }

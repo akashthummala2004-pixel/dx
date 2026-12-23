@@ -487,3 +487,21 @@ export async function savePaymentSettings(_: AdminState, f: FormData): Promise<A
     return { message: "Payment settings saved." };
   });
 }
+
+/** Class self check-in: on/off, and an optional campus geofence per branch / department. */
+export async function saveCheckinSettings(_: AdminState, f: FormData): Promise<AdminState> {
+  const u = await requireUser("management");
+  return run(u, "/app/admin/institution", async (tx) => {
+    await tx.q("update institutions set self_checkin = $2 where id = $1", [u.institutionId, f.get("self_checkin") === "on"]);
+    const branches = await tx.q<{ id: string; name: string }>("select id, name from branches");
+    for (const b of branches) {
+      const lat = str(f, `lat_${b.id}`), lng = str(f, `lng_${b.id}`), rad = Math.round(Number(str(f, `radius_${b.id}`) || 200));
+      if (!lat && !lng) { await tx.q("update branches set geo_lat = null, geo_lng = null, geo_radius_m = $2 where id = $1", [b.id, rad >= 30 && rad <= 5000 ? rad : 200]); continue; }
+      const la = Number(lat), ln = Number(lng);
+      if (!(Math.abs(la) <= 90 && Math.abs(ln) <= 180) || !lat || !lng) throw new Error(`${b.name}: enter both latitude and longitude, e.g. 17.4486 and 78.3908.`);
+      if (!(rad >= 30 && rad <= 5000)) throw new Error(`${b.name}: radius must be between 30 and 5000 metres.`);
+      await tx.q("update branches set geo_lat = $2, geo_lng = $3, geo_radius_m = $4 where id = $1", [b.id, la, ln, rad]);
+    }
+    await audit(u, tx, "admin.checkin.update", { on: f.get("self_checkin") === "on" });
+  });
+}

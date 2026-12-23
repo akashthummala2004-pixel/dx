@@ -58,7 +58,7 @@ Teacher's notes: ${input.notes || "none"}`,
 }
 
 function offlineTemplate(i: CopilotInput) {
-  const head = `# ${COPILOT_KINDS[i.kind].label}: ${i.topic}\n\n**Subject:** ${i.subject} · **Class:** ${i.grade} · **Board:** ${i.board} · **Duration:** ${i.duration || "40 min"}\n\n> Offline template. Set GROQ_API_KEY (or OLLAMA_BASE_URL) to generate full syllabus-aligned content.\n\n`;
+  const head = `# ${COPILOT_KINDS[i.kind].label}: ${i.topic}\n\n**Subject:** ${i.subject} · **Class:** ${i.grade} · **Board:** ${i.board} · **Duration:** ${i.duration || "40 min"}\n\n> Offline template. Set GEMINI_API_KEY to generate full syllabus-aligned content.\n\n`;
   switch (i.kind) {
     case "lesson_plan":
       return (
