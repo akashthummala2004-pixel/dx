@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { PwaRegister } from "@/components/pwa";
+import { UploadGuard } from "@/components/upload-guard";
 import { Fraunces, Manrope } from "next/font/google";
 import "./globals.css";
 
@@ -23,7 +24,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${body.variable} ${display.variable}`}>
-      <body className="min-h-screen font-sans">{children}<PwaRegister /></body>
+      <body className="min-h-screen font-sans">{children}<PwaRegister /><UploadGuard /></body>
     </html>
   );
 }

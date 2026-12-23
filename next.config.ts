@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
     },
   },
   poweredByHeader: false,
+  // Vercel caps a request at ~4.5 MB; elsewhere uploads may be up to 25 MB (see components/upload-guard.tsx).
+  env: { NEXT_PUBLIC_MAX_UPLOAD_MB: process.env.VERCEL ? "4" : "25" },
   // Files read with fs at runtime: SQL migrations and the built-in NCERT question bank.
   outputFileTracingIncludes: {
     "/*": ["./db/migrations/**/*", "./data/**/*"],
