@@ -38,7 +38,9 @@ const EVERYTHING: [string, string][] = [
   ["Homework", "Set, collect and auto-check assignments"],
   ["Timetable & calendar", "Class timetables, holidays and school events"],
   ["Parent app", "One feed for notices, marks, absences and messages"],
-  ["Leave & messages", "Leave requests and teacher–parent chat"],
+  ["Leave & messages", "Student leave requests and teacher–parent chat"],
+  ["Admissions", "Every enquiry tracked from first call to admission"],
+  ["Staff leave & cover", "Teacher leave approvals and substitute planning"],
   ["AI insights", "Topic gaps, early warnings and a study tutor"],
 ];
 
@@ -71,6 +73,26 @@ const OPS: { id: string; title: string; line: string; points: string[] }[] = [
       "Report cards for every student",
       "Topic-wise results show what to re-teach",
       "NEP Holistic Progress Cards from live data",
+    ],
+  },
+  {
+    id: "admissions",
+    title: "Every enquiry, followed up",
+    line: "Record every parent who calls or walks in, set a follow-up date, and track them until admission.",
+    points: [
+      "A follow-up list each morning, so no parent is forgotten",
+      "See which source brings admissions: referral, walk-in, website",
+      "Admit in one click: student and parent logins are created",
+    ],
+  },
+  {
+    id: "staff-leave",
+    title: "A teacher is absent. The class is still covered.",
+    line: "Teachers apply for leave on their phone and the principal approves it in one tap.",
+    points: [
+      "Free teachers are suggested for every period that needs cover",
+      "The substitute is notified straight away",
+      "Leave balances for every staff member, no registers needed",
     ],
   },
   {
@@ -187,7 +209,7 @@ export default function Home() {
       <section id="everything" className="mx-auto max-w-6xl scroll-mt-6 px-6 pt-20">
         <h2 className="max-w-2xl text-3xl font-semibold text-brand-900 md:text-4xl">Everything your school does, in one place</h2>
         <p className="mt-3 max-w-2xl text-slate-600">No more separate registers, fee books, Excel sheets and WhatsApp groups. One login for each teacher, student and parent.</p>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {EVERYTHING.map(([t, d]) => (
             <div key={t} className="card p-5">
               <h3 className="font-semibold text-slate-900">{t}</h3>

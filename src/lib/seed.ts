@@ -294,6 +294,26 @@ export async function seedDemo(tx: Tx) {
       user(iid, bid, "principal", `Principal, ${bname}`, bi === 0 ? "principal@ssv.demo" : `principal.${slug}@ssv.demo`);
       const mt = user(iid, bid, "teacher", bi === 0 ? "Lakshmi Prasanna (Maths)" : `${LAST[bi]} Sir (Maths)`, bi === 0 ? "teacher@ssv.demo" : `maths.${slug}@ssv.demo`);
       const stc = user(iid, bid, "teacher", `${LAST[bi + 5]} Madam (Science)`, bi === 0 ? "science@ssv.demo" : `science.${slug}@ssv.demo`);
+      if (bi === 0) {
+        // admissions pipeline and a staff leave request waiting for the principal
+        const enquiries: [string, string, string, string, string, number | null, number][] = [
+          ["Aditya Reddy", "6", "Srinivas Reddy", "walk_in", "new", 0, 1],
+          ["Harini Sharma", "8", "Pooja Sharma", "website", "contacted", -1, 4],
+          ["Mohammed Faiz", "9", "Imran Khan", "referral", "visit", 2, 9],
+          ["Sri Vidya", "7", "Ramesh Babu", "phone", "applied", 1, 15],
+          ["Karthik Varma", "8", "Sunitha Varma", "social", "lost", null, 30],
+        ];
+        enquiries.forEach(([name, grade, parent, source, status, follow, age], k) => {
+          const e = add("enquiries", {
+            id: randomUUID(), institution_id: iid, branch_id: bid, student_name: name, grade, parent_name: parent, phone: `+9198480${String(22100 + k)}`, email: null,
+            source, status, next_follow_up: follow == null ? null : iso(new Date(today.getTime() + follow * 86400000)),
+            lost_reason: status === "lost" ? "Joined a school closer to home" : null, created_at: daysAgo(age).toISOString(),
+          });
+          add("enquiry_activity", { id: randomUUID(), institution_id: iid, enquiry_id: e.id, body: "Enquiry recorded.", created_at: daysAgo(age).toISOString() });
+          if (status !== "new") add("enquiry_activity", { id: randomUUID(), institution_id: iid, enquiry_id: e.id, body: status === "lost" ? "Parent said they chose another school." : "Spoke to the parent and shared the fee structure.", created_at: daysAgo(Math.max(age - 1, 0)).toISOString() });
+        });
+        add("staff_leave", { id: randomUUID(), institution_id: iid, staff_id: stc.id, kind: "casual", from_date: iso(new Date(today.getTime() + 3 * 86400000)), to_date: iso(new Date(today.getTime() + 3 * 86400000)), reason: "Family function in our village" });
+      }
       for (const sname of ["A", "B"]) {
         const sec = add("sections", { id: randomUUID(), institution_id: iid, branch_id: bid, grade: "Class 8", name: sname, academic_year: "2026-27" });
         add("teacher_assignments", { institution_id: iid, teacher_id: mt.id, section_id: sec.id, subject_id: math.id });
@@ -377,7 +397,7 @@ export async function seedDemo(tx: Tx) {
   const order = [
     "institutions", "branches", "users", "sections", "student_profiles", "subjects", "topics", "teacher_assignments",
     "course_outcomes", "program_outcomes", "co_po_map", "questions", "assessments", "assessment_questions",
-    "attempts", "responses", "syllabus_progress", "attendance", "fee_invoices",
+    "attempts", "responses", "syllabus_progress", "attendance", "fee_invoices", "enquiries", "enquiry_activity", "staff_leave",
   ];
   for (const t of order) await bulkInsert(tx, t, rows[t] ?? []);
 }
