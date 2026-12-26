@@ -51,7 +51,7 @@ echo 'app.yourdomain.in {
 
 Update later: `git pull && sudo docker build -t mindmasters . && sudo docker rm -f mindmasters && (the docker run line again)`.
 
-**C. Vercel.** Import the GitHub repo, set **Root Directory** to `web`, add the variables above, deploy, then Settings → Domains → add your domain and create the CNAME it shows at your DNS provider. Functions run in Mumbai (`vercel.json`). Vercel caps uploads at about 4.5 MB: the app shrinks photos automatically and asks for large PDFs to be split or compressed (limit 4 MB there, 25 MB on A/B). The free Hobby plan is for non-commercial use; use Pro once schools pay.
+**C. Vercel.** Import the GitHub repo, set **Root Directory** to `web`, add the variables above, deploy, then Settings → Domains → add your domain and create the CNAME it shows at your DNS provider. Functions run in the region set in `vercel.json`; keep it next to the database (`bom1` for a Mumbai database, `dub1` for Ireland), because every page makes several database round trips. Vercel caps uploads at about 4.5 MB: the app shrinks photos automatically and asks for large PDFs to be split or compressed (limit 4 MB there, 25 MB on A/B). The free Hobby plan is for non-commercial use; use Pro once schools pay.
 
 ## 4. After the first deploy
 
