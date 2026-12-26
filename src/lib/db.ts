@@ -38,7 +38,10 @@ async function createDriver(): Promise<Driver> {
   const url = process.env.DATABASE_URL;
   if (url) {
     const { default: postgres } = await import("postgres");
-    const sql = postgres(url, { max: 10, prepare: false, onnotice: () => {} });
+    // Callers pass JSON parameters already stringified (as PGlite expects). postgres.js would JSON.stringify them
+    // again, storing a quoted string instead of an object/array, so pass strings through untouched.
+    const json = { to: 114, from: [114, 3802], serialize: (x: unknown) => (typeof x === "string" ? x : JSON.stringify(x)), parse: (x: string) => JSON.parse(x) };
+    const sql = postgres(url, { max: 10, prepare: false, onnotice: () => {}, types: { json } });
     return {
       kind: "postgres",
       transaction: (fn) =>
